@@ -110,11 +110,12 @@
     let projetosVisiveis = 0
 
     projetos.forEach(projeto => {
-      const tipo = projeto.dataset.tipo
-      const linguagens = projeto.dataset.linguagens.split(',')
+      const tipos = projeto.dataset.tipos.split(',').map(tipo => tipo.trim())
+      const linguagens = projeto.dataset.linguagens.split(',').map(linguagem => linguagem.trim())
       const ano = projeto.dataset.ano
 
-      const correspondeTipo = tiposSelecionados.length === 0 || tiposSelecionados.includes(tipo)
+      const correspondeTipo = tiposSelecionados.length === 0 ||
+        tiposSelecionados.some(tipo => tipos.includes(tipo))
       const correspondeLinguagem = linguagensSelecionadas.length === 0 ||
         linguagensSelecionadas.some(linguagem => linguagens.includes(linguagem))
       const correspondeAno = anosSelecionados.length === 0 || anosSelecionados.includes(ano)
